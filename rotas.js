@@ -53,19 +53,20 @@ const entregas = [
 //FUNÇÃO PARA CALCULAR A DISTANCIA ENTRE AS ROTAS
 function calcularDistancia(lat1, lng1, lat2, lng2){
 
-    lat1 = lat1 * (Math.PI / 180); // transformar lat e long de decimal para radiano
-    lat2 = lat2 * (Math.PI / 180);
-    lng1 = lng1 * (Math.PI / 180);
-    lng2 = lng2 * (Math.PI / 180);
+    const toRad = dist => dist * ((Math.PI / 180));
 
-    let quadradoSenoLatitude = Math.sin((lat2 - lat1) / 2) ** 2
-    let quadradoSenoLongitude = Math.sin((lng2 - lng1) / 2) ** 2
-    let cosenosLatitudes = Math.cos(lat1) * Math.cos(lat2)
-    let calculo = 2 * 6371 * (Math.asin(Math.sqrt((quadradoSenoLatitude + cosenosLatitudes  * quadradoSenoLongitude))))
+    const lat1Rad = toRad(lat1); // transformar lat e long de decimal para radiano
+    const lat2Rad = toRad(lat2);
+    const lng1Rad = toRad(lng1);
+    const lng2Rad = toRad(lng2);
+
+    const quadradoSenoLatitude = Math.sin((lat2Rad - lat1Rad) / 2) ** 2
+    const quadradoSenoLongitude = Math.sin((lng2Rad - lng1Rad) / 2) ** 2
+    const cosenosLatitudes = Math.cos(lat1Rad) * Math.cos(lat2Rad)
+    const calculo = 2 * 6371 * (Math.asin(Math.sqrt((quadradoSenoLatitude + cosenosLatitudes  * quadradoSenoLongitude))))
     
     return calculo.toFixed(2) + "km";
 }
-
 
 
 
